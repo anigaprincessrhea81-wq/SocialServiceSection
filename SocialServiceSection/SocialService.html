@@ -1,0 +1,818 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Province of Masbate |Office of the Governor Social Service Section </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        secondary: '#36BFFA',
+                        dark: '#1D2129',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .form-input-focus {
+                @apply focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all duration-200;
+            }
+
+            .print-hidden {
+                @media print {
+                    display: none !important;
+                }
+            }
+
+            .print-only {
+                display: none;
+
+                @media print {
+                    display: block !important;
+                }
+            }
+        }
+    </style>
+    <style>
+        @media print {
+            body, html {
+                margin: 0;
+                padding: 0;
+                background: white;
+            }
+
+                body > * {
+                    display: none !important;
+                }
+
+            #printArea {
+                display: block !important;
+                visibility: visible !important;
+                position: static !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+                #printArea * {
+                    visibility: visible !important;
+                    display: inherit !important;
+                }
+
+            .print-only {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-black-500 min-h-screen">
+    <!-- Auth Screen -->
+    <div id="authScreen" class="fixed inset-0 flex items-center justify-center z-50" style="background-image: url('Capitol2.png'); background-size: cover; background-position: center; ">
+        <div class=" bg-gray-100 rounded-xl shadow-5xl p-5 w-full max-w-sm">
+            <div class="text-center mb-1">
+
+                <!-- LOGOS CONTAINER -->
+                <div class="flex items-center justify-center ">
+                       <img src="OfficeOfTheGovernor.png" alt="OfficeOfTheGovernor" class="w-15 h-15 z-500 object-contain mx-auto">   
+                </div>
+                <h2 class="font-bold text-black-50">Social Service Section System</h2>
+                <p class="text-gray-500 mt-0">Login or Register to Access the System</p>
+            </div>
+
+            <!-- Login Form -->
+            <div id="loginForm" class="block">
+                <div id="loginError" class="bg-red-50 text-red-600 p-3 rounded-lg mb-2 hidden">
+                    <i class="fa fa-exclamation-circle mr-2"></i> Invalid username or password
+                </div>
+
+                <form id="loginFormElement" class="space-y-4">
+                    <div>
+                        <label for="loginUsername" class="block text-gray-700 font-medium mb-2">Username</label>
+                        <input type="text" id="loginUsername" class="w-full px-4 py-3 border border-gray-300 rounded-lg form-input-focus" placeholder="Enter username" required>
+                    </div>
+
+                    <div class="relative">
+                        <label for="loginPassword" class="block text-gray-700 font-medium mb-2">Password</label>
+                        <div class="relative">
+                            <input type="password" id="loginPassword" class="w-full px-4 py-3 border border-gray-300 rounded-lg form-input-focus pr-10" placeholder="Enter password" required>
+     
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-primary hover:bg-primary/90 text-white font-medium py-3 px-4 rounded-lg transition-all duration-200 shadow-sm hover:shadow text-lg">
+                        <i class="fa fa-sign-in mr-2"></i> Login
+                    </button>
+                </form>
+
+                <div class="mt-2 border-t pt-2">
+                    <p class="text-center text-gray-600 text-sm mb-3">Don't have an account?</p>
+                    <button id="switchToRegister" class="w-full bg-secondary hover:bg-secondary/90 text-white font-medium py-3 px-4 rounded-lg transition-all duration-200 shadow-sm hover:shadow">
+                        <i class="fa fa-user-plus mr-2"></i> Create Account
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Register Form -->
+            <div id="registerForm" class="hidden">
+                <div id="registerError" class="bg-red-50 text-red-600 p-3 rounded-lg mb-2 hidden">
+                    <i class="fa fa-exclamation-circle mr-2"></i> <span id="registerErrorText">An error occurred</span>
+                </div>
+
+                <form id="registerFormElement" class="space-y-1">
+                    <div>
+                        <label for="regFullName" class="block text-gray-700 font-medium mb-1">Full Name <span class="text-red-500">*</span></label>
+                        <input type="text" id="regFullName" class="w-full px-1 py-1 border border-gray-300 rounded-lg form-input-focus" placeholder="Enter full name" required>
+                    </div>
+                    <div>
+                        <label for="regUsername" class="block text-gray-700 font-medium mb-1">Username <span class="text-red-500">*</span></label>
+                        <input type="text" id="regUsername" class="w-full px-1 py-1 border border-gray-300 rounded-lg form-input-focus" placeholder="Choose a username" required>
+                        <p class="text-gray-500 text-xs mt-1">3-20 characters, alphanumeric only</p>
+                    </div>
+                    <div>
+                        <label for="regEmail" class="block text-gray-700 font-medium mb-1">Email <span class="text-red-500">*</span></label>
+                        <input type="email" id="regEmail" class="w-full px-1 py-1 border border-gray-300 rounded-lg form-input-focus" placeholder="Enter email address" required>
+                    </div>
+                    <div>
+                        <label for="regPassword" class="block text-gray-700 font-medium mb-2">Password <span class="text-red-500">*</span></label>
+                        <input type="password" id="regPassword" class="w-full px-1 py-1 border border-gray-300 rounded-lg form-input-focus" placeholder="Create password (min 6 characters)" required>
+                    </div>
+                    <div>
+                        <label for="regConfirmPassword" class="block text-gray-700 font-medium mb-2">Confirm Password <span class="text-red-500">*</span></label>
+                        <input type="password" id="regConfirmPassword" class="w-full px-1 py-1 border border-gray-300 rounded-lg form-input-focus" placeholder="Confirm password" required>
+                    </div>
+                    <button type="submit" class="w-full bg-primary hover:bg-primary/90 text-white font-medium py-1 px-1 rounded-lg transition-all duration-200 shadow-sm hover:shadow text-lg">
+                        <i class="fa fa-user-plus mr-2"></i> Create Account
+                    </button>
+                </form>
+
+                <div class="mt-1 border-t pt-1">
+                    <p class="text-center text-gray-600 text-sm mb-1">Already have an account?</p>
+                    <button id="switchToLogin" class="w-full bg-gray-300 hover:bg-gray-400 text-gray-800 font-medium py-1 px-1 rounded-lg transition-all duration-200 shadow-sm hover:shadow">
+                        <i class="fa fa-sign-in mr-2"></i> Back to Login
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main System -->
+    <div id="mainSystem" class="hidden" style="background-image: url('Capitol2.png'); background-size: cover; background-attachment: fixed;">
+        <div class="container mx-auto px-4 py-4 max-w-full">
+            <header class="text-center mb-2 print-hidden">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center gap-2">
+
+
+                        <!-- LOGOS CONTAINER -->
+                        <div class="flex items-center justify-center gap-3 mb-1">
+                            <img src="Bagong_Pilipinas_logo.png" alt="Bagong Pilipinas Logo" class="w-20 h-20 object-contain">
+                            <img src="ProvinceofMasbateLogo.png" alt="Province of Masbate Logo" class="w-20 h-20 object-contain">
+                        </div>
+                        <div>
+                            <h1 class="text-[clamp(1.0rem,2vw,2.0rem)] font-bold text-dark">Social Service Section</h1>
+                            <p class="text-gray-600 text-lg">Register and Manage Client Beneficiary Information</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="text-gray-600 text-sm">Welcome, <span id="currentUser">User</span></span>
+                        <button id="logoutBtn" class="bg-red-500 hover:bg-red-600 text-white py-2 px-4 rounded-lg text-sm transition-colors">
+                            <i class="fa fa-sign-out mr-1"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <div class="flex flex-wrap border-b border-gray-500 mb-8 print-hidden">
+                <button id="formTab" class="tab-btn active py-3 px-6 text-lg font-medium border-b-2 border-primary text-primary">
+                    <i class="fa fa-pencil-square-o mr-2"></i> Entry Form
+                </button>
+                <button id="listTab" class="tab-btn py-3 px-6 text-lg font-medium text-gray-500 hover:text-primary" style="display: none;">
+                    <i class="fa fa-list mr-2"></i> View Beneficiaries
+                </button>
+            </div>
+
+            <!-- Entry Form -->
+            <section id="formSection" class="block">
+                <div class="bg-gray-300 rounded-xl shadow-md p-6 md:p-8 print-hidden">
+
+                    <h2 class="text-[clamp(1.2rem,2vw,1.8rem)] font-semibold text-dark border-l-4 border-primary pl-2 mb-2">
+                        Beneficiary Registration Form
+                    </h2>
+
+                    <form id="beneficiaryForm" class="space-y-6">
+                        <input type="hidden" id="editId" name="editId" value="">
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-2">
+
+                            <div>
+                                <label for="NameofClient" class="block text-gray-700 font-medium mb-2">Name of Client <span class="text-red-500">*</span></label>
+                                <input type="text" name="NameofClient" id="NameofClient" required class="w-full px-4 py-3 border border-gray-300 rounded-lg form-input-focus" placeholder="Enter Name of Client">
+                            </div>
+
+                            <div>
+                                <label for="age" class="block text-gray-700 font-medium mb-2">Age <span class="text-red-500">*</span></label>
+                                <input type="number" name="age" id="age" min="1" max="120" required class="w-full px-4 py-3 border border-gray-300 rounded-lg form-input-focus" placeholder="Enter age">
+                            </div>
+                            <div>
+                                <label for="birthDate" class="block text-gray-700 font-medium mb-2">Birthday <span class="text-red-500">*</span></label>
+                                <input type="date" name="birthDate" id="birthDate" required class="w-full px-4 py-3 border border-gray-300 rounded-lg form-input-focus">
+                            </div>
+                            <div>
+                                <label for="birthPlace" class="block text-gray-700 font-medium mb-2">Birth Place<span class="text-red-500">*</span></label>
+                                <input type="text" name="birthPlace" id="birthPlace" required class="w-full px-4 py-3 border border-gray-300 rounded-lg form-input-focus" placeholder="Enter Birth Place">
+                            </div>
+                            <div>
+                                <label for="gender" class="block text-gray-700 font-medium mb-2">Gender <span class="text-red-500">*</span></label>
+                                <select name="gender" id="gender" required class="w-full px-4 py-3 border border-gray-300 rounded-lg form-input-focus">
+                                    <option value="">Select Gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="civilStatus" class="block text-gray-700 font-medium mb-2"> Civil Status<span class="text-red-500">*</span></label>
+                                <select name="civilStatus" id="civilStatus" required class="w-full px-4 py-3 border border-gray-300 rounded-lg form-input-focus">
+                                    <option value="">Select Civil Status</option>
+                                    <option value="Single">Single</option>
+                                    <option value="Married">Married</option>
+                                    <option value="Widowed">Widowed</option>
+                                    <option value="Divorced">Divorced</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="contact" class="block text-gray-700 font-medium mb-2">Contact Number</label>
+                                <input type="tel" name="contact" id="contact" class="w-full px-4 py-3 border border-gray-300 rounded-lg form-input-focus" placeholder="e.g. 09123456789">
+                            </div>
+                            <!-- END ADDRESS FIELDS -->
+
+                            <div class="md:col-span-1">
+                                <label for="serviceType" class="block text-gray-700 font-medium mb-2">Type of Service <span class="text-red-500">*</span></label>
+                                <select name="serviceType" id="serviceType" required class="w-full px-4 py-3 border border-gray-300 rounded-lg form-input-focus">
+                                    <option value="">Select Service Provided</option>
+                                    <option value="Medical Assistance">Medical Assistance</option>
+                                    <option value="Burial Assitane">Burial Assistance</option>
+                                    <option value="Financial Assistance">Financial Assistance</option>
+                                    <option value="Education Assitance">Education Assistance </option>
+                                    <option value="Burial Package">Burial Package</option>
+                                    <option value="Fire Assistance">Fire Assistance</option>
+                                    <option value="Others">Others</option>
+                                </select>
+                            </div>
+
+                            <!-- SEPARATE ADDRESS FIELDS -->
+                            <div class="md:col-span-2">
+                                <label class="block text-gray-700 font-medium mb-2">Complete Address <span class="text-red-500">*</span></label>
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+                                    <div>
+                                        <label for="province" class="block text-gray-600 text-sm mb-1">Province</label>
+                                        <input type="text" name="province" id="province" required class="w-full px-4 py-3 border border-gray-300 rounded-lg form-input-focus" placeholder="e.g. Camarines Sur">
+                                    </div>
+                                    <div>
+                                        <label for="cityMunicipality" class="block text-gray-600 text-sm mb-1">City / Municipality</label>
+                                        <input type="text" name="cityMunicipality" id="cityMunicipality" required class="w-full px-4 py-3 border border-gray-300 rounded-lg form-input-focus" placeholder="e.g. Naga City">
+                                    </div>
+                                    <div>
+                                        <label for="barangay" class="block text-gray-600 text-sm mb-1">Barangay</label>
+                                        <input type="text" name="barangay" id="barangay" required class="w-full px-4 py-3 border border-gray-300 rounded-lg form-input-focus" placeholder="e.g. San Francisco">
+                                    </div>
+                                </div>
+                                <div class="mt-1">
+                                    <label for="street" class="block text-gray-600 text-sm mb-1">House No. / Street / Subdivision (Optional)</label>
+                                    <input type="text" name="street" id="street" class="w-full px-4 py-3 border border-gray-300 rounded-lg form-input-focus" placeholder="e.g. 123 Panganiban Drive">
+                                </div>
+                            </div>
+
+                            <div class="md:col-span-2">
+                                <label for="remarks" class="block text-gray-700 font-medium mb-2">Remarks / Additional Information</label>
+                                <textarea name="remarks" id="remarks" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg form-input-focus" placeholder="Any other relevant details"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-4 pt-4">
+                            <button type="submit" class="bg-primary hover:bg-primary/90 text-white font-medium py-3 px-8 rounded-lg transition-all duration-200 shadow-sm hover:shadow">
+                                <i class="fa fa-save mr-2"></i> Save Beneficiary
+                            </button>
+
+                            <button type="button" id="resetBtn" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium py-3 px-8 rounded-lg transition-all duration-200">
+                                <i class="fa fa-refresh mr-2"></i> Clear Form
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Beneficiary List -->
+            <section id="listSection" class="hidden">
+                <div class="bg-white rounded-xl shadow-md p-5 md:p-5 print-hidden">
+                    <h2 class="text-[clamp(1.2rem,2vw,1.8rem)] font-semibold text-dark border-l-4 border-primary pl-3 mb-6">
+                        Registered Beneficiaries
+                    </h2>
+
+                    <!-- Add scrollable container -->
+                    <div style="overflow: auto; max-height: 500px; border: 1px solid #ccc;">
+                        <table class="w-full border-collapse sticky-header">
+                            <thead style="position: sticky; top: 0; background: #f3f4f6; z-index: 10;">
+                                <tr>
+                                    <th class="px-2 py-2 text-left font-medium text-gray-700 border-b">Name</th>
+                                    <th class="px-2 py-2 text-left font-medium text-gray-700 border-b">Age</th>
+                                    <th class="px-2 py-2 text-left font-medium text-gray-700 border-b">Birthday</th>
+                                    <th class="px-2 py-2 text-left font-medium text-gray-700 border-b">Birth Place</th>
+                                    <th class="px-2 py-2 text-left font-medium text-gray-700 border-b">Gender</th>
+                                    <th class="px-2 py-2 text-left font-medium text-gray-700 border-b">Contact</th>
+                                    <th class="px-2 py-2 text-left font-medium text-gray-700 border-b">Civil Status</th>
+                                    <th class="px-2 py-2 text-left font-medium text-gray-700 border-b">Province</th>
+                                    <th class="px-2 py-2 text-left font-medium text-gray-700 border-b">City/Muni</th>
+                                    <th class="px-2 py-2 text-left font-medium text-gray-700 border-b">Barangay</th>
+                                    <th class="px-2 py-2 text-left font-medium text-gray-700 border-b">Service Type</th>
+                                    <th class="px-2 py-2 text-left font-medium text-gray-700 border-b">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="beneficiaryTableBody" class="divide-y divide-gray-200">
+                                <tr><td colspan="11" class="px-4 py-8 text-center text-gray-500">No records found</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- PRINT AREA FOR BENEFICIARY FORM -->
+    <div id="printArea" class="print-only">
+        <div class="p-8">
+            <div class="text-center mb-6">
+                <img src="ProvinceofMasbatelogo.png" alt="ProvinceofMasbatelogo" class="w-20 h-20 mx-auto mb-4">
+                <h1 class="text-2xl font-bold">PROVINCE OF MASBATE</h1>
+                <h2 class="text-xl font-semibold mt-2">Social Service Section</h2>
+                <p class="text-gray-600 mt-1">Beneficiary Registration Form</p>
+            </div>
+
+            <table class="w-full mt-6 border-collapse text-sm" style="border: 1px solid black;">
+                <tbody>
+                    <tr>
+                        <td style="border: 1px solid black; padding: 8px; font-weight: bold; width: 33%;">Name of Client:</td>
+                        <td style="border: 1px solid black; padding: 8px;" id="print-NameofClient"></td>
+                    </tr>
+                    <tr>
+                        <td style="border: 1px solid black; padding: 8px; font-weight: bold;">Age:</td>
+                        <td style="border: 1px solid black; padding: 8px;" id="print-age"></td>
+                    </tr>
+                    <tr>
+                        <td style="border: 1px solid black; padding: 8px; font-weight: bold;">Birthday:</td>
+                        <td style="border: 1px solid black; padding: 8px;" id="print-birthDate"></td>
+                    </tr>
+                    <tr>
+                        <td style="border: 1px solid black; padding: 8px; font-weight: bold;">Birth Place</td>
+                        <td style="border: 1px solid black; padding: 8px;" id="print-birthPlace"></td>
+                    </tr>
+                    <tr>
+                        <td style="border: 1px solid black; padding: 8px; font-weight: bold;">Gender:</td>
+                        <td style="border: 1px solid black; padding: 8px;" id="print-gender"></td>
+                    </tr>
+                    <tr>
+                        <td style="border: 1px solid black; padding: 8px; font-weight: bold;">Contact Number:</td>
+                        <td style="border: 1px solid black; padding: 8px;" id="print-contact"></td>
+                    </tr>
+                    <tr>
+                        <td style="border: 1px solid black; padding:8; font-weight: bold;">Civil Status</td>
+                         <td style="border:1px solid black; padding:8px;" id="print-civilStatus"></td>
+                    </tr>
+                    <tr>
+                        <td style="border: 1px solid black; padding: 8px; font-weight: bold;">Province:</td>
+                        <td style="border: 1px solid black; padding: 8px;" id="print-province"></td>
+                    </tr>
+                    <tr>
+                        <td style="border: 1px solid black; padding: 8px; font-weight: bold;">City/Municipality:</td>
+                        <td style="border: 1px solid black; padding: 8px;" id="print-cityMunicipality"></td>
+                    </tr>
+                    <tr>
+                        <td style="border: 1px solid black; padding: 8px; font-weight: bold;">Barangay:</td>
+                        <td style="border: 1px solid black; padding: 8px;" id="print-barangay"></td>
+                    </tr>
+                    <tr>
+                        <td style="border: 1px solid black; padding: 8px; font-weight: bold;">Street/House No.:</td>
+                        <td style="border: 1px solid black; padding: 8px;" id="print-street"></td>
+                    </tr>
+                    <tr>
+                        <td style="border: 1px solid black; padding: 8px; font-weight: bold;">Service Type:</td>
+                        <td style="border: 1px solid black; padding: 8px;" id="print-service"></td>
+                    </tr>
+                    <tr>
+                        <td style="border: 1px solid black; padding: 8px; font-weight: bold;">Remarks:</td>
+                        <td style="border: 1px solid black; padding: 8px;" id="print-remarks"></td>
+                    </tr>
+                    <tr>
+                        <td style="border: 1px solid black; padding: 8px; font-weight: bold;">Date Added:</td>
+                        <td style="border: 1px solid black; padding: 8px;" id="print-date"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="mt-8 text-center text-xs text-gray-600">
+                <p>Printed on: <span id="print-timestamp"></span></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- USER MANAGEMENT SYSTEM ---
+
+        // Initialize default user if not exists
+        function initializeDefaultUsers() {
+            let users = JSON.parse(localStorage.getItem('users')) || [];
+            const defaultUserExists = users.some(u => u.username === 'admin');
+
+            if (!defaultUserExists) {
+                users.push({
+                    id: Date.now(),
+                    fullName: 'System Admin',
+                    username: 'admin',
+                    email: 'admin@system.com',
+                    password: '123456', // In production, use proper hashing
+                    createdAt: new Date().toLocaleDateString()
+                });
+                localStorage.setItem('users', JSON.stringify(users));
+            }
+        }
+
+        initializeDefaultUsers();
+
+        // --- FORM SWITCHING ---
+        document.getElementById('switchToRegister').addEventListener('click', () => {
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('registerForm').classList.remove('hidden');
+            document.getElementById('loginError').classList.add('hidden');
+            document.getElementById('registerError').classList.add('hidden');
+        });
+
+        document.getElementById('switchToLogin').addEventListener('click', () => {
+            document.getElementById('registerForm').classList.add('hidden');
+            document.getElementById('loginForm').classList.remove('hidden');
+            document.getElementById('loginError').classList.add('hidden');
+            document.getElementById('registerError').classList.add('hidden');
+            document.getElementById('registerFormElement').reset();
+        });
+
+        // --- LOGIN SYSTEM ---
+        document.getElementById('loginFormElement').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const user = document.getElementById('loginUsername').value.trim();
+            const pass = document.getElementById('loginPassword').value.trim();
+
+            const errorEl = document.getElementById('loginError');
+
+            if (!user || !pass) {
+                errorEl.textContent = '⚠️ Please enter both username and password';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const foundUser = users.find(u => u.username === user && u.password === pass);
+
+            if (foundUser) {
+                document.getElementById('authScreen').classList.add('hidden');
+                document.getElementById('mainSystem').classList.remove('hidden');
+                document.getElementById('currentUser').textContent = foundUser.fullName;
+                errorEl.classList.add('hidden');
+                localStorage.setItem('currentUser', JSON.stringify(foundUser));
+                document.getElementById('loginFormElement').reset();
+
+                // ✅ Show list tab only for admin
+                if (foundUser.username === 'admin') {
+                    document.getElementById('listTab').style.display = 'block';
+                } else {
+                    document.getElementById('listTab').style.display = 'none';
+                }
+
+            } else {
+                // ✅ Show error if user not found
+                errorEl.textContent = '❌ Invalid username or password';
+                errorEl.classList.remove('hidden');
+            }
+        });
+
+        // Allow Enter key to submit login form
+        document.getElementById('loginUsername').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') document.getElementById('loginFormElement').dispatchEvent(new Event('submit'));
+        });
+        document.getElementById('loginPassword').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') document.getElementById('loginFormElement').dispatchEvent(new Event('submit'));
+        });
+
+        // --- REGISTRATION SYSTEM ---
+        document.getElementById('registerFormElement').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const fullName = document.getElementById('regFullName').value.trim();
+            const username = document.getElementById('regUsername').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+
+            const errorEl = document.getElementById('registerError');
+            const errorTextEl = document.getElementById('registerErrorText');
+
+            // Validation
+            if (!fullName) {
+                errorTextEl.textContent = 'Full Name is required';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+
+            if (!username || username.length < 3 || username.length > 20 || !/^[a-zA-Z0-9_]+$/.test(username)) {
+                errorTextEl.textContent = 'Username must be 3-20 characters, alphanumeric only';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                errorTextEl.textContent = 'Please enter a valid email address';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+
+            if (password.length < 6) {
+                errorTextEl.textContent = 'Password must be at least 6 characters';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                errorTextEl.textContent = 'Passwords do not match';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+
+            // Check if username or email already exists
+            if (users.some(u => u.username === username)) {
+                errorTextEl.textContent = 'Username already exists';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+
+            if (users.some(u => u.email === email)) {
+                errorTextEl.textContent = 'Email already registered';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+
+            // Create new user
+            const newUser = {
+                id: Date.now(),
+                fullName: fullName,
+                username: username,
+                email: email,
+                password: password, // In production, use proper hashing
+                createdAt: new Date().toLocaleDateString()
+            };
+
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+
+            // Success message and switch to login
+            alert('✅ Account created successfully! Please login with your credentials.');
+            document.getElementById('registerFormElement').reset();
+            document.getElementById('registerForm').classList.add('hidden');
+            document.getElementById('loginForm').classList.remove('hidden');
+            document.getElementById('registerError').classList.add('hidden');
+            document.getElementById('loginUsername').value = username;
+        });
+
+        // --- LOGOUT ---
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            document.getElementById('mainSystem').classList.add('hidden');
+            document.getElementById('authScreen').classList.remove('hidden');
+            document.getElementById('loginError').classList.add('hidden');
+            document.getElementById('registerError').classList.add('hidden');
+            document.getElementById('loginFormElement').reset();
+            document.getElementById('registerFormElement').reset();
+            localStorage.removeItem('currentUser');
+        });
+
+        // --- TAB SWITCH ---
+        const formTab = document.getElementById('formTab');
+        const listTab = document.getElementById('listTab');
+        const formSection = document.getElementById('formSection');
+        const listSection = document.getElementById('listSection');
+
+        formTab.addEventListener('click', () => {
+            formTab.classList.add('border-primary', 'text-primary');
+            listTab.classList.remove('border-primary', 'text-primary');
+            formSection.classList.remove('hidden');
+            listSection.classList.add('hidden');
+        });
+
+        listTab.addEventListener('click', () => {
+            listTab.classList.add('border-primary', 'text-primary');
+            formTab.classList.remove('border-primary', 'text-primary');
+            listSection.classList.remove('hidden');
+            formSection.classList.add('hidden');
+            renderList();
+        });
+
+        // --- FORM SUBMISSION ---
+        const form = document.getElementById('beneficiaryForm');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Validate required fields
+            if (!document.getElementById('NameofClient').value.trim()) {
+                alert('❌ Full Name is required');
+                return;
+            }
+            if (!document.getElementById('age').value) {
+                alert('❌ Age is required');
+                return;
+            }
+            if (!document.getElementById('birthDate').value) {
+                alert('❌ Birthday is required');
+                return;
+            }
+            if (!document.getElementById('gender').value) {
+                alert('❌ Gender is required');
+                return;
+            }
+            if (!document.getElementById('civilStatus').value) {
+                alert('❌ Civil Status is required');
+            }
+            if (!document.getElementById('serviceType').value) {
+                alert('❌ Service Type is required');
+                return;
+            }
+
+            const editId = document.getElementById('editId').value;
+            const data = {
+                id: editId ? parseInt(editId) : Date.now(),
+                NameofClient: document.getElementById('NameofClient').value.trim(),
+                age: parseInt(document.getElementById('age').value),
+                birthDate: document.getElementById('birthDate').value,
+                birthPlace: document.getElementById('birthPlace').value,
+                gender: document.getElementById('gender').value,
+                contact: document.getElementById('contact').value.trim(),
+                civilStatus: document.getElementById('civilStatus').value.trim(),
+                province: document.getElementById('province').value.trim(),
+                cityMunicipality: document.getElementById('cityMunicipality').value.trim(),
+                barangay: document.getElementById('barangay').value.trim(),
+                street: document.getElementById('street').value.trim(),
+                serviceType: document.getElementById('serviceType').value,
+                remarks: document.getElementById('remarks').value.trim(),
+                dateAdded: new Date().toLocaleDateString()
+            };
+
+            let records = JSON.parse(localStorage.getItem('beneficiaries')) || [];
+
+            if (editId) {
+                // Update existing record
+                const index = records.findIndex(r => r.id === parseInt(editId));
+                if (index !== -1) {
+                    records[index] = data;
+                }
+                alert('✅ Record updated successfully!');
+            } else {
+                // Add new record
+                records.push(data);
+                alert('✅ Record saved successfully!');
+            }
+
+            localStorage.setItem('beneficiaries', JSON.stringify(records));
+            form.reset();
+            document.getElementById('editId').value = '';
+        });
+
+        document.getElementById('resetBtn').addEventListener('click', () => {
+            form.reset();
+            document.getElementById('editId').value = '';
+        });
+
+        function renderList() {
+            const tbody = document.getElementById('beneficiaryTableBody');
+            const records = JSON.parse(localStorage.getItem('beneficiaries')) || [];
+
+            if (records.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="11" class="px-4 py-6 text-center text-gray-500">No records found</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = records.map((r, index) => `
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-4 py-3">${escapeHtml(r.NameofClient)}</td>
+                                <td class="px-4 py-3">${escapeHtml(r.age)}</td>
+                                <td class="px-4 py-3">${escapeHtml(r.birthDate)}</td>
+                                <td class="px-4 py-3">${escapeHtml(r.birthPlace)}</td>
+                                <td class="px-4 py-3">${escapeHtml(r.gender)}</td>
+                                <td class="px-4 py-3">${escapeHtml(r.contact)}</td>
+                                <td class="px-4 py-3">${escapeHtml(r.civilStatus)}</td>
+                                <td class="px-4 py-3">${escapeHtml(r.province)}</td>
+                                <td class="px-4 py-3">${escapeHtml(r.cityMunicipality)}</td>
+                                <td class="px-4 py-3">${escapeHtml(r.barangay)}</td>
+                                <td class="px-4 py-3">${escapeHtml(r.serviceType)}</td>
+                                <td class="px-4 py-3 space-x-2">
+                                    <button onclick="editRecord(${r.id})" class="bg-blue-500 hover:bg-blue-600 text-white py-1 px-2 rounded text-sm">
+                                        <i class="fa fa-edit mr-1"></i> Edit
+                                    </button>
+                                    <button onclick="printRecord(${r.id})" class="bg-green-500 hover:bg-green-600 text-white py-1 px-2 rounded text-sm">
+                                        <i class="fa fa-print mr-1"></i> Print
+                                    </button>
+                                    <button onclick="deleteRecord(${r.id})" class="bg-red-500 hover:bg-red-600 text-white py-1 px-2 rounded text-sm">
+                                        <i class="fa fa-trash mr-1"></i> Delete
+                                    </button>
+                                </td>
+                            </tr>
+                        `).join('');
+        }
+
+        // Security: Escape HTML to prevent XSS
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // EDIT RECORD FUNCTION
+        function editRecord(id) {
+            let records = JSON.parse(localStorage.getItem('beneficiaries')) || [];
+            const record = records.find(r => r.id === id);
+
+            if (record) {
+                // Populate form with record data
+                document.getElementById('NameofClient').value = record.NameofClient;
+                document.getElementById('age').value = record.age;
+                document.getElementById('birthDate').value = record.birthDate;
+                document.getElementById('birthPlace').value = record.birthPlace;
+                document.getElementById('gender').value = record.gender;
+                document.getElementById('contact').value = record.contact;
+                document.getElementById('civilStatus').value = record.civilStatus;
+                document.getElementById('province').value = record.province;
+                document.getElementById('cityMunicipality').value = record.cityMunicipality;
+                document.getElementById('barangay').value = record.barangay;
+                document.getElementById('street').value = record.street;
+                document.getElementById('serviceType').value = record.serviceType;
+                document.getElementById('remarks').value = record.remarks;
+                document.getElementById('editId').value = id;
+
+                // Switch to form tab
+                document.getElementById('formTab').click();
+
+                // Scroll to form
+                document.getElementById('beneficiaryForm').scrollIntoView({ behavior: 'smooth' });
+                alert('✏️ Form loaded for editing. Update and save changes.');
+            }
+        }
+
+        // PRINT RECORD FUNCTION
+        function printRecord(id) {
+            let records = JSON.parse(localStorage.getItem('beneficiaries')) || [];
+            const record = records.find(r => r.id === id);
+
+            if (record) {
+                // Populate print area
+                document.getElementById('print-NameofClient').textContent = record.NameofClient;
+                document.getElementById('print-age').textContent = record.age;
+                document.getElementById('print-birthDate').textContent = record.birthDate;
+                document.getElementById('print-birthPlace').textContent = record.birthPlace;
+                document.getElementById('print-gender').textContent = record.gender;
+                document.getElementById('print-contact').textContent = record.contact;
+                document.getElementById('print-civilStatus').textContent = record.civilStatus;
+                document.getElementById('print-province').textContent = record.province;
+                document.getElementById('print-cityMunicipality').textContent = record.cityMunicipality;
+                document.getElementById('print-barangay').textContent = record.barangay;
+                document.getElementById('print-street').textContent = record.street;
+                document.getElementById('print-service').textContent = record.serviceType;
+                document.getElementById('print-remarks').textContent = record.remarks;
+                document.getElementById('print-date').textContent = record.dateAdded;
+                document.getElementById('print-timestamp').textContent = new Date().toLocaleString();
+
+                // Open print dialog
+                setTimeout(() => {
+                    window.print();
+                }, 100);
+            }
+        }
+
+        // Delete record function
+        function deleteRecord(id) {
+            if (confirm('Are you sure you want to delete this record?')) {
+                let records = JSON.parse(localStorage.getItem('beneficiaries')) || [];
+                records = records.filter(r => r.id !== id);
+                localStorage.setItem('beneficiaries', JSON.stringify(records));
+                renderList();
+                alert('✅ Record deleted successfully!');
+            }
+        }
+    </script>
+</body>
+</html>
